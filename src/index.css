@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Aquaculture Government Dashboard Design System 
+Inspired by Lake Tanganyika's waters and professional government interfaces
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Background & Base */
+    --background: 210 20% 98%;
+    --foreground: 208 25% 15%;
+
+    /* Card System */
+    --card: 0 0% 100%;
+    --card-foreground: 208 25% 15%;
+
+    /* Popover System */
+    --popover: 0 0% 100%;
+    --popover-foreground: 208 25% 15%;
+
+    /* Lake Tanganyika Blue - Primary Brand */
+    --primary: 210 85% 35%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 210 85% 45%;
+    --primary-dark: 210 85% 25%;
+
+    /* Aquaculture Green - Secondary */
+    --secondary: 155 60% 45%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-light: 155 60% 55%;
+
+    /* Muted Tones */
+    --muted: 210 15% 94%;
+    --muted-foreground: 208 15% 45%;
+
+    /* Accent Colors */
+    --accent: 195 85% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Status Colors */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    --warning: 45 93% 47%;
+    --warning-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* UI Elements */
+    --border: 210 20% 88%;
+    --input: 210 20% 96%;
+    --ring: 210 85% 35%;
+
+    /* Government Dashboard Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(210 85% 35%), hsl(195 85% 50%));
+    --gradient-secondary: linear-gradient(135deg, hsl(155 60% 45%), hsl(155 60% 55%));
+    --gradient-accent: linear-gradient(135deg, hsl(195 85% 50%), hsl(210 85% 45%));
+    --gradient-background: linear-gradient(180deg, hsl(210 20% 98%), hsl(210 15% 96%));
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-aqua: 0 8px 25px -5px hsl(210 85% 35% / 0.2);
+
+    /* Sidebar System */
+    --sidebar-background: 210 85% 35%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 210 85% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 85% 30%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 210 85% 30%;
+    --sidebar-ring: 195 85% 50%;
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    /* Dark mode keeps same professional colors */
+    --background: 208 25% 8%;
+    --foreground: 210 20% 95%;
+    --card: 208 25% 10%;
+    --card-foreground: 210 20% 95%;
+    --popover: 208 25% 10%;
+    --popover-foreground: 210 20% 95%;
+    --primary: 210 85% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 155 60% 45%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 208 25% 15%;
+    --muted-foreground: 210 15% 65%;
+    --accent: 195 85% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 208 25% 20%;
+    --input: 208 25% 15%;
+    --ring: 210 85% 45%;
+    --sidebar-background: 208 25% 10%;
+    --sidebar-foreground: 210 20% 95%;
+    --sidebar-primary: 210 85% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 208 25% 15%;
+    --sidebar-accent-foreground: 210 20% 95%;
+    --sidebar-border: 208 25% 20%;
+    --sidebar-ring: 195 85% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-gradient-to-br from-background to-muted font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold text-foreground;
+  }
+}
+
+@layer components {
+  /* Government Dashboard Utilities */
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+  
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+  
+  .shadow-aqua {
+    box-shadow: var(--shadow-aqua);
+  }
+
+  /* Status Indicators */
+  .status-active {
+    @apply bg-success text-success-foreground;
+  }
+  
+  .status-inactive {
+    @apply bg-muted text-muted-foreground;
+  }
+  
+  .status-pending {
+    @apply bg-warning text-warning-foreground;
+  }
+  
+  .status-expired {
+    @apply bg-destructive text-destructive-foreground;
+  }
+
+  /* Card Variants */
+  .card-metric {
+    @apply bg-card border shadow-md hover:shadow-lg transition-all duration-300;
+  }
+  
+  .card-primary {
+    @apply gradient-primary text-white shadow-aqua;
+  }
+  
+  .card-secondary {
+    @apply gradient-secondary text-white;
+  }
+}
